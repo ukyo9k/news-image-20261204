@@ -31,6 +31,8 @@ def main():
     except ImportError:
         # No Pillow in this environment: ship the committed image.
         src = os.path.join(here, "entry.png")
+        if not os.path.isfile(src):
+            raise FileNotFoundError(src)
         shutil.copyfile(src, dest)
 
 
